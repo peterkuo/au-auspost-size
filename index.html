@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Australia Post Size &amp; Rate — check domestic small/large letters, 250 kg/m³ cubic weight, prepaid satchels, flat-rate boxes, Parcel Post and Express Post tiers offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Australia Post Size &amp; Rate">
+  <meta property="og:description" content="Check Australia Post domestic letter limits, cubic weight (250 kg/m³), 5 kg flat-rate satchels &amp; boxes, Parcel Post vs Express Post rates offline.">
+  <title>Australia Post Size &amp; Rate</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">Australia Post Size &amp; Rate</strong>
+          <span class="region-badge" data-text="regionBadge">AU Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help &amp; Rules" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Recommended domestic option</span>
+        <span id="statusPill" class="status-pill" data-status="ok">Within national flat tier</span>
+      </div>
+      <output id="bestOptionTitle" class="hero-title">Small Prepaid Satchel (S)</output>
+      <div class="rate-compare" dir="ltr">
+        <div class="rate-box" data-svc="parcel">
+          <span data-text="parcelRateLabel">Parcel Post</span>
+          <strong id="parcelPrice" class="num">$0.00</strong>
+        </div>
+        <div class="rate-box" data-svc="express">
+          <span data-text="expressRateLabel">Express Post</span>
+          <strong id="expressPrice" class="num">$0.00</strong>
+        </div>
+      </div>
+      <p id="heroTip" class="hero-tip"></p>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <span class="label" data-text="presetsLabel">Quick presets</span>
+        <div class="preset-row" role="group">
+          <button type="button" class="pill-sm" data-preset="dl" data-text="presetDl">DL Letter</button>
+          <button type="button" class="pill-sm" data-preset="a4" data-text="presetA4">A4 Mailer</button>
+          <button type="button" class="pill-sm" data-preset="book" data-text="presetBook">Paperback</button>
+          <button type="button" class="pill-sm" data-preset="shoebox" data-text="presetShoebox">Shoebox</button>
+          <button type="button" class="pill-sm" data-preset="plush" data-text="presetPlush">Bulky Box</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <span class="label" data-text="dimsLabel">Dimensions (L × W × H)</span>
+          <div class="unit-switch" role="group" aria-label="Dimension unit">
+            <button type="button" class="unit-btn" data-dim-unit="mm">mm</button>
+            <button type="button" class="unit-btn" data-dim-unit="cm">cm</button>
+          </div>
+        </div>
+        <div class="dim-grid">
+          <label class="dim-cell">
+            <span data-text="dimL">Length</span>
+            <input id="dimL" type="number" inputmode="decimal" min="1" max="2000" step="1" value="240">
+          </label>
+          <label class="dim-cell">
+            <span data-text="dimW">Width</span>
+            <input id="dimW" type="number" inputmode="decimal" min="1" max="2000" step="1" value="165">
+          </label>
+          <label class="dim-cell">
+            <span data-text="dimH">Height</span>
+            <input id="dimH" type="number" inputmode="decimal" min="1" max="2000" step="1" value="32">
+          </label>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <div class="field-head">
+            <label for="weight" class="label" data-text="weightLabel">Actual weight</label>
+            <div class="unit-switch" role="group" aria-label="Weight unit">
+              <button type="button" class="unit-btn" data-weight-unit="g">g</button>
+              <button type="button" class="unit-btn" data-weight-unit="kg">kg</button>
+            </div>
+          </div>
+          <div class="stepper">
+            <button id="weightDown" type="button" aria-label="Decrease weight">−100</button>
+            <input id="weight" type="number" inputmode="decimal" min="1" max="50000" step="10" value="480">
+            <button id="weightUp" type="button" aria-label="Increase weight">+100</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="serviceLabel">Preferred speed</span>
+          <div class="mode-row" role="group">
+            <button type="button" class="mode-btn" data-service="parcel" data-text="serviceParcel">Parcel Post (Standard)</button>
+            <button type="button" class="mode-btn" data-service="express" data-text="serviceExpress">Express Post (Next-day*)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="vizTitle">Weight &amp; Footprint Check</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-actual"></i><span data-text="legendActual">Actual</span></span>
+          <span class="leg-item"><i class="swatch swatch-cubic"></i><span data-text="legendCubic">Cubic</span></span>
+          <span class="leg-item"><i class="swatch swatch-cap"></i><span data-text="legendCap">5 kg cap</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="fitSvg" viewBox="0 0 640 168" role="img" aria-label="Actual weight vs cubic weight and packaging footprint diagram"></svg>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="metricActual">Actual weight</span>
+          <strong id="bdActual" class="num" dir="ltr">0.00 kg</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="metricCubic">Cubic weight</span>
+          <strong id="bdCubic" class="num" dir="ltr">0.00 kg</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="metricChargeable">Chargeable (Own)</span>
+          <strong id="bdChargeable" class="num accent-text" dir="ltr">0.00 kg</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="metricVolume">Volume</span>
+          <strong id="bdVolume" class="num" dir="ltr">0.000 m³</strong>
+        </div>
+      </div>
+
+      <h3 class="sub-heading" data-text="tiersHeading">Packaging &amp; Rate Comparison (AUD)</h3>
+      <div class="table-wrap">
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th scope="col" data-text="tierColOption">Packaging Option</th>
+              <th scope="col" data-text="tierColFit">Fit Check</th>
+              <th scope="col" class="num" data-text="tierColParcel">Parcel</th>
+              <th scope="col" class="num" data-text="tierColExpress">Express</th>
+            </tr>
+          </thead>
+          <tbody id="tierRows"></tbody>
+        </table>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Australia Post Rules (2025–2026)</h3>
+      <p data-text="rulesLetters"></p>
+      <p data-text="rulesCubic"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="au-auspost-size.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=au-auspost-size&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>

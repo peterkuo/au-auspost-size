@@ -1,0 +1,116 @@
+'use strict';
+
+// (A)-class Australia-specific app: UI supports English (en) only.
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "Australia Post Size & Rate",
+    "regionBadge": "AU Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Rules",
+    "close": "Close",
+    "share": "Share",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Unable to share or copy the link.",
+    "heroLabel": "Recommended domestic option",
+    "parcelRateLabel": "Parcel Post",
+    "expressRateLabel": "Express Post",
+    "zoneBadge": "Zone-rated (>5 kg)",
+    "statusLetter": "Qualifies as Letter",
+    "statusSatchelSave": "Satchel beats cubic weight",
+    "statusCubicBump": "Cubic weight > actual",
+    "statusOk": "Within national flat tier",
+    "statusZone": "Postcode zone pricing (>5 kg)",
+    "statusOver": "Exceeds max parcel limit",
+    "savingTipAmount": "Prepaid Satchel {id} saves ${amt} AUD vs Own Packaging cubic weight.",
+    "savingTipZone": "Prepaid Satchel {id} avoids >5 kg zone pricing (actual ≤5 kg, cubic {cubic} kg).",
+    "letterFallbackNote": "If rigid/non-rectangular or tracking needed: cheapest parcel is {label} (${cost}).",
+    "zoneDetailNote": "Chargeable weight {kg} kg exceeds 5 kg national flat-rate cap. AusPost charges base $24.45 (Parcel) / $32.95 (Express) + postcode distance zone per kg.",
+    "overLimitDetail": "Exceeds AusPost standard domestic parcel limits (max 22 kg actual, 105 cm longest side, 0.25 m³ volume).",
+    "presetsLabel": "Quick presets",
+    "presetDl": "DL Letter",
+    "presetA4": "A4 Mailer",
+    "presetBook": "Paperback",
+    "presetShoebox": "Shoebox",
+    "presetPlush": "Bulky Box",
+    "dimsLabel": "Dimensions (L × W × H)",
+    "dimL": "Length",
+    "dimW": "Width",
+    "dimH": "Height",
+    "weightLabel": "Actual weight",
+    "serviceLabel": "Preferred speed",
+    "serviceParcel": "Parcel Post (Standard)",
+    "serviceExpress": "Express Post (Next-day*)",
+    "vizTitle": "Weight & Footprint Check",
+    "legendActual": "Actual",
+    "legendCubic": "Cubic (250 kg/m³)",
+    "legendCap": "5 kg cap",
+    "metricActual": "Actual weight",
+    "metricCubic": "Cubic weight",
+    "metricChargeable": "Chargeable (Own)",
+    "metricVolume": "Volume",
+    "tiersHeading": "Packaging & Rate Comparison (AUD)",
+    "tierColOption": "Packaging Option",
+    "tierColFit": "Fit Check",
+    "tierColParcel": "Parcel",
+    "tierColExpress": "Express",
+    "fitBadgeFits": "Fits",
+    "fitBadgeBest": "Best",
+    "fitBadgeTooBig": "Too large",
+    "fitBadgeOver5": ">5 kg",
+    "fitBadgeNA": "N/A",
+    "copySummary": "Copy summary",
+    "reset": "Reset",
+    "copied": "Summary copied to clipboard.",
+    "copyFallback": "Copy failed. Please select and copy from screen.",
+    "resetDone": "Inputs reset.",
+    "undo": "Undo",
+    "disclaimerShort": "Local estimate only (Australia Post 2025–2026 retail rates, AUD). Not official postal, legal, tax, or financial advice.",
+    "rulesHeading": "Australia Post Rules (2025–2026)",
+    "rulesLetters": "Domestic Letters: Small ≤ 240 × 130 × 5 mm (max 250g, $1.85). Large ≤ 360 × 260 × 20 mm (max 500g: $3.70 ≤125g, $5.55 ≤250g, $9.00 ≤500g). Must be rectangular and reasonably flexible. Priority label +$1.30.",
+    "rulesCubic": "Cubic Weight & Limits: Own-packaging parcels are charged the greater of actual weight or cubic weight = L(m) × W(m) × H(m) × 250. Prepaid satchels & flat-rate boxes ignore cubic weight up to 5 kg actual weight if sealed flat. Max standard parcel: 22 kg, 105 cm longest side, 0.25 m³.",
+    "regionHeading": "Applicable Region & Disclaimer",
+    "regionNotice": "Built specifically for Australia Post domestic services (Australia / AU). Figures reflect 2025–2026 retail postage and packaging tiers (including July 2026 BPR & parcel adjustments) for local estimation only — not official postal, legal, tax, or financial advice. Confirm live counter or MyPost Business rates on auspost.com.au.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "summaryTemplate": "Australia Post Size & Rate ({dims} mm, {weight} g)\nCubic weight: {cubic} kg (Actual: {actual} kg)\nBest option: {best}\nParcel Post: {parcel} · Express Post: {express}"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
