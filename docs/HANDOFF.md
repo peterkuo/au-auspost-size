@@ -47,3 +47,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs au-auspost-size
 - 超過 5 kg（實重或體積重）且放不下 5 kg 均一價郵袋／郵箱時，Australia Post 依寄件與收件郵遞區號距離分區計費，本工具僅顯示基本起跳價並提示前往 `auspost.com.au` 查詢確切郵區費率。
 - 待「GH 發布員」建倉、推送、啟用 Pages 並投遞 `directory-queue`（`data-region="AU"`）。
 - 待未來轉正（移除 `Beta`）前補齊 5 角色黑盒假人驗貨（Persona QA）與全 18 語系評估。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T18:55:00.413Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/au-auspost-size（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/au-auspost-size/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs au-auspost-size --sync --queue` 投遞至 `webApps` 待合批收錄。
