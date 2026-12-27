@@ -5,7 +5,7 @@
 - **Slug / Repo**：`au-auspost-size` / `peterkuo/au-auspost-size`
 - **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，ISO 3166-1 alpha-2 地區代碼：**`AU`**（公開清單 `webApps` 標記 `data-region="AU"`）。
 - **語系政策**：依 `webapp-kit/languages.md` 規範與 Beta 階段派工規格，產品內文 UI 支援 `en`（不支援之瀏覽器首選語系自動回退 `en`）；`tools/directory-names.json` 已填齊全部 18 語系簡短名稱並附澳洲地區標示。
-- **目前版本**：`v001 · Beta`（`version.js` 為 `v001`，頁首純文字低調顯示 `v001 · Beta by TaiOne`）。
+- **目前版本**：`v002 · Beta`（`version.js` 為 `v002`，頁首純文字低調顯示 `v002 · Beta by TaiOne`；已封存 `history/v001.html`）。
 
 ## 檔案分工、雙導流與離線單檔
 - `calc.js`：Australia Post 2025–2026 國內信件（Small/Large）、體積重（`L×W×H × 250`）、Prepaid Satchels（`XS`–`XL`）、Flat-Rate Boxes（`S`–`XL`）與 Own Packaging（≤5 kg 均一級距 / >5 kg 分區計費 / 22 kg·105 cm·0.25 m³ 上限）純數學引擎。
@@ -55,3 +55,8 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs au-auspost-size
 - **正式網址**：https://peterkuo.github.io/au-auspost-size/
 - **發布版號**：v001
 - **公關佇列**：已透過 `publish-app.mjs au-auspost-size --sync --queue` 投遞至 `webApps` 待合批收錄。
+
+## Wave 3 底線修繕紀錄（v002）
+- 補齊全域 `[hidden] { display: none !important; }`（R105）與 `#toast:not(:popover-open):not(.show) { display: none }`（R154）。
+- 修正 `locales.js` 中 `savingTipAmount`（`${amt} AUD` → `AUD {amt}`）與 `letterFallbackNote`（`(${cost})` → `({cost})`，消除 `fmtAud` 雙重 `$`）。
+- 封存 `v001`（`700ff94`）至 `history/v001.html`，重建 `offline.html`；`verify.mjs` 19/19 PASS、`stability-lint` 0 error、`stability-smoke` 8/8 gates PASS。

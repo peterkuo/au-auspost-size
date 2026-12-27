@@ -33,6 +33,7 @@
 }
 
 * { box-sizing: border-box }
+[hidden] { display: none !important; }
 
 /* Keep the backdrop full-bleed and the header below the upper blur. */
 :root { --top-gap: 40px }
@@ -645,6 +646,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   opacity: 0;
   transition: opacity .18s ease;
 }
+#toast:not(:popover-open):not(.show) { display: none }
 #toast:popover-open, #toast.show { opacity: 1 }
 #toast.has-action { pointer-events: auto }
 #undoBtn[hidden] { display: none }
@@ -885,7 +887,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -914,9 +916,9 @@ const messages = {
     "statusOk": "Within national flat tier",
     "statusZone": "Postcode zone pricing (>5 kg)",
     "statusOver": "Exceeds max parcel limit",
-    "savingTipAmount": "Prepaid Satchel {id} saves ${amt} AUD vs Own Packaging cubic weight.",
+    "savingTipAmount": "Prepaid Satchel {id} saves AUD {amt} vs Own Packaging cubic weight.",
     "savingTipZone": "Prepaid Satchel {id} avoids >5 kg zone pricing (actual ≤5 kg, cubic {cubic} kg).",
-    "letterFallbackNote": "If rigid/non-rectangular or tracking needed: cheapest parcel is {label} (${cost}).",
+    "letterFallbackNote": "If rigid/non-rectangular or tracking needed: cheapest parcel is {label} ({cost}).",
     "zoneDetailNote": "Chargeable weight {kg} kg exceeds 5 kg national flat-rate cap. AusPost charges base $24.45 (Parcel) / $32.95 (Express) + postcode distance zone per kg.",
     "overLimitDetail": "Exceeds AusPost standard domestic parcel limits (max 22 kg actual, 105 cm longest side, 0.25 m³ volume).",
     "presetsLabel": "Quick presets",
